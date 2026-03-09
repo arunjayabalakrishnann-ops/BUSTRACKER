@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Driver Panel</title>
+</head>
+
+<body>
+
+<h2>Driver Panel</h2>
+
+<p id="msg">Sharing location...</p>
+
+<script>
+
+function sendLocation(){
+
+navigator.geolocation.getCurrentPosition((pos)=>{
+
+let lat = pos.coords.latitude;
+let lng = pos.coords.longitude;
+
+fetch("/update-location",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+lat:lat,
+lng:lng
+})
+});
+
+});
+
+}
+
+setInterval(sendLocation,3000);
+
+</script>
+
+</body>
+</html>
